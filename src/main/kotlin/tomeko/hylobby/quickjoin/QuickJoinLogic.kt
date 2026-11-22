@@ -9,8 +9,8 @@ import tomeko.hylobby.utils.Constants
 import kotlin.math.abs
 
 object QuickJoinLogic {
-    const val MAIN_GUI = "${Constants.MOD_NAME}Gui"
-    const val PREFIX = "§4[§6§l${Constants.MOD_NAME}§4]§a: "
+    const val MAIN_GUI = "QuickJoinGui"
+    const val PREFIX = "§6[§bHy§eLobby§6]§c "
 
     const val ID_FAVORITES = 7000
     const val ID_SEARCH = 7001

@@ -29,14 +29,17 @@ class QuickJoinScreen(private val guiName: String) : GuiScreen() {
         grid = QuickJoinTiles.build(guiName, width, height)
 
         if (guiName == QuickJoinLogic.MAIN_GUI) {
-            var x = width - 90
+            val ids = ArrayList<Int>()
+            val labels = ArrayList<String>()
+            ids.add(QuickJoinLogic.ID_SEARCH); labels.add("Search")
             if (HyLobbyConfig.quickJoinEnableFavorites) {
-                buttonList.add(GuiButton(QuickJoinLogic.ID_FAVORITES, x, 8, 80, 20, "§6§lFavorites"))
-                x -= 90
+                ids.add(QuickJoinLogic.ID_FAVORITES); labels.add("Favorites")
             }
-            buttonList.add(GuiButton(QuickJoinLogic.ID_SEARCH, x, 8, 80, 20, "§a§lSearch"))
-            x -= 90
-            buttonList.add(GuiButton(QuickJoinLogic.ID_CONFIG, x, 8, 80, 20, "§b§lConfig"))
+            ids.add(QuickJoinLogic.ID_CONFIG); labels.add("Config")
+            for (i in ids.indices) {
+                val x = width - 90 * (ids.size - i)
+                buttonList.add(GuiButton(ids[i], x, 8, 80, 20, labels[i]))
+            }
         }
     }
 
@@ -57,7 +60,6 @@ class QuickJoinScreen(private val guiName: String) : GuiScreen() {
         val right = x + tile.width
         val bottom = y + QuickJoinTiles.TILE_HEIGHT
 
-        // Rounded corners: three rows that do not overlap.
         val background = if (hovered) TILE_HOVER else TILE
         Gui.drawRect(x + 1, y, right - 1, y + 1, background)
         Gui.drawRect(x, y + 1, right, bottom - 1, background)
@@ -92,7 +94,6 @@ class QuickJoinScreen(private val guiName: String) : GuiScreen() {
                 QuickJoinActions.execute(QuickJoinLogic.func(guiName, tile.id))
                 return
             }
-            // Right click toggles the favorite state of a playable entry.
             if (mouseButton == 1 && HyLobbyConfig.quickJoinEnableFavorites && QuickJoinLogic.canFavorite(guiName, tile.id)) {
                 val added = FavoritesManager.toggleFavorite(guiName, tile.id)
                 Debug.log("QuickJoin favorite ${if (added) "added" else "removed"}: $guiName#${tile.id}")
@@ -144,26 +145,18 @@ class QuickJoinScreen(private val guiName: String) : Screen(Component.literal("Q
         grid = QuickJoinTiles.build(guiName, width, height)
 
         if (guiName == QuickJoinLogic.MAIN_GUI) {
-            var x = width - 90
+            val entries = ArrayList<Pair<String, () -> Unit>>()
+            entries.add("Search" to { QuickJoinCompat.setScreen(Minecraft.getInstance(), SearchScreen()) })
             if (HyLobbyConfig.quickJoinEnableFavorites) {
-                addRenderableWidget(
-                    Button.builder(Component.literal("§6§lFavorites")) {
-                        QuickJoinCompat.setScreen(Minecraft.getInstance(), FavoritesScreen())
-                    }.bounds(x, 8, 80, 20).build()
-                )
-                x -= 90
+                entries.add("Favorites" to { QuickJoinCompat.setScreen(Minecraft.getInstance(), FavoritesScreen()) })
             }
-            addRenderableWidget(
-                Button.builder(Component.literal("§a§lSearch")) {
-                    QuickJoinCompat.setScreen(Minecraft.getInstance(), SearchScreen())
-                }.bounds(x, 8, 80, 20).build()
-            )
-            x -= 90
-            addRenderableWidget(
-                Button.builder(Component.literal("§b§lConfig")) {
-                    HyLobbyCommand.openConfig()
-                }.bounds(x, 8, 80, 20).build()
-            )
+            entries.add("Config" to { HyLobbyCommand.openConfig() })
+            for ((i, entry) in entries.withIndex()) {
+                val x = width - 90 * (entries.size - i)
+                addRenderableWidget(
+                    Button.builder(Component.literal(entry.first)) { entry.second() }.bounds(x, 8, 80, 20).build()
+                )
+            }
         }
     }
 
@@ -201,7 +194,6 @@ class QuickJoinScreen(private val guiName: String) : Screen(Component.literal("Q
         val right = x + tile.width
         val bottom = y + QuickJoinTiles.TILE_HEIGHT
 
-        // Rounded corners: three rows that do not overlap.
         val background = if (hovered) TILE_HOVER else TILE
         context.fill(x + 1, y, right - 1, y + 1, background)
         context.fill(x, y + 1, right, bottom - 1, background)

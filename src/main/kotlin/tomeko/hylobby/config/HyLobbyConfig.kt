@@ -79,7 +79,7 @@ object HyLobbyConfig : Config(
         description = "Use colored text for the game names in the QuickJoin menu.",
         category = CATEGORY_QUICKJOIN
     )
-    var quickJoinColoredButtons = false
+    var quickJoinColoredButtons = true
 
     @Switch(
         //? if forge
