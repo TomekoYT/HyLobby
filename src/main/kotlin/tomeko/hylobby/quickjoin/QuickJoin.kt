@@ -35,7 +35,6 @@ object QuickJoin {
         ClientSendMessageEvents.ALLOW_COMMAND.register { allowCommand(it) }
     }
 
-    // Brigadier command with tab completion. On 1.8.9 the command is handled in allowCommand instead.
     private fun registerCommand() {
         //? if !1.8.9 {
         /*ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
@@ -45,6 +44,16 @@ object QuickJoin {
                     Command.SINGLE_SUCCESS
                 }
             )
+
+            val alias = alias()
+            if (HyLobbyConfig.quickJoinEnableAlias && alias.isNotEmpty() && alias != "quickjoin") {
+                dispatcher.register(
+                    ClientCommands.literal(alias).executes { _ ->
+                        openMain(mc())
+                        Command.SINGLE_SUCCESS
+                    }
+                )
+            }
         }
         *///?}
     }
@@ -67,7 +76,6 @@ object QuickJoin {
         QuickJoinKeys.tick(mc)
     }
 
-    // Runs for every command the player sends, before it reaches the server.
     private fun allowCommand(command: String): Boolean {
         val parts = command.trim().split(Regex("\\s+"))
         if (parts.size != 1) return true
@@ -81,9 +89,7 @@ object QuickJoin {
         //?}
 
         val alias = alias()
-        if (alias.isNotEmpty() && alias != "quickjoin" && name == alias &&
-            HyLobbyConfig.quickJoinEnabled && HyLobbyConfig.quickJoinEnableAlias && onHypixel()
-        ) {
+        if (alias.isNotEmpty() && alias != "quickjoin" && name == alias && HyLobbyConfig.quickJoinEnableAlias) {
             openMain(mc())
             return false
         }
@@ -138,7 +144,6 @@ object QuickJoin {
 
     private fun onHypixel(): Boolean = HypixelPackets.onHypixel
 
-    // Screens are opened on the next tick, because the chat screen closes itself after a command was sent.
     private fun schedule(open: () -> Unit) {
         pending = open
         pendingTicks = 0
