@@ -64,28 +64,6 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Bold Buttons",
-        description = "Use bold text for the game names in the QuickJoin menu.",
-        category = CATEGORY_QUICKJOIN
-    )
-    var quickJoinBoldButtons = false
-
-    @Switch(
-        //? if forge
-        //name =
-        //? else
-        title =
-            "Colored Buttons",
-        description = "Use colored text for the game names in the QuickJoin menu.",
-        category = CATEGORY_QUICKJOIN
-    )
-    var quickJoinColoredButtons = true
-
-    @Switch(
-        //? if forge
-        //name =
-        //? else
-        title =
             "Enable Command Alias",
         description = "Open QuickJoin with the command alias below in addition to /quickjoin.",
         category = CATEGORY_QUICKJOIN

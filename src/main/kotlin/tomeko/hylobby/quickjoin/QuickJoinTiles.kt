@@ -132,7 +132,8 @@ object QuickJoinTiles {
         return grid
     }
 
-    private fun isBack(func: Func?): Boolean = func != null && func.type == "opengui" && func.string == QuickJoinLogic.MAIN_GUI
+    private fun isBack(func: Func?): Boolean =
+        func != null && func.type == "opengui" && func.string == QuickJoinLogic.MAIN_GUI
 
     private fun rank(guiName: String, button: ButtonConfig, main: Boolean): Int {
         val func = QuickJoinLogic.func(guiName, button.id)
@@ -211,9 +212,6 @@ object QuickJoinTiles {
         }.toInt()
     }
 
-    fun nameWithStyle(tile: Tile, favorite: Boolean): String {
-        val color = if (HyLobbyConfig.quickJoinColoredButtons) tile.colorCode else "§f"
-        val bold = if (HyLobbyConfig.quickJoinBoldButtons) "§l" else ""
-        return (if (favorite) "§6✮ §r" else "") + color + bold + tile.name
-    }
+    fun nameWithStyle(tile: Tile, favorite: Boolean): String =
+        (if (favorite) "§6✮ §r" else "") + tile.colorCode + tile.name
 }
