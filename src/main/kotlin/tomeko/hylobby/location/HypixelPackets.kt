@@ -15,19 +15,27 @@ import net.ornithemc.osl.networking.api.client.ClientConnectionEvents
 /*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 *///?}
+//? if !forge
+import tomeko.hylobby.config.HyLobbyConfig
 import tomeko.hylobby.utils.Debug
 
 object HypixelPackets {
     var onHypixel = false
+        //? if !forge
+        get() = HyLobbyConfig.enabled && field
         private set
 
     var currentServerName: String? = null
         private set
 
     var inLobby = false
+        //? if !forge
+        get() = HyLobbyConfig.enabled && field
         private set
 
     var inDuels = false
+        //? if !forge
+        get() = HyLobbyConfig.enabled && field
         private set
 
     fun register() {
