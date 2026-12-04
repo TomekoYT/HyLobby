@@ -146,7 +146,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Stepping Sounds",
+            "Mute Stepping Sounds",
         description = "Remove sounds created by stepping.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -157,7 +157,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Slime Sounds",
+            "Mute Slime Sounds",
         description = "Remove sounds created by slimes.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -168,7 +168,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Dragon Sounds",
+            "Mute Dragon Sounds",
         description = "Remove sounds created by dragons.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -179,7 +179,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Wither Sounds",
+            "Mute Wither Sounds",
         description = "Remove sounds created by withers & wither skeletons.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -190,7 +190,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Item Pickup Sounds",
+            "Mute Item Pickup Sounds",
         description = "Remove sounds created by picking up an item.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -201,7 +201,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Experience Orb Sounds",
+            "Mute Experience Orb Sounds",
         description = "Remove sounds created by experience orbs.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -212,7 +212,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Primed TNT Sounds",
+            "Mute Primed TNT Sounds",
         description = "Remove sounds created by primed TNT.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -223,7 +223,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Explosion Sounds",
+            "Mute Explosion Sounds",
         description = "Remove sounds created by explosions.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -234,7 +234,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Delivery Man Sounds",
+            "Mute Delivery Man Sounds",
         description = "Remove sounds created by Delivery Man events.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -245,7 +245,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Note Block Sounds",
+            "Mute Note Block Sounds",
         description = "Remove sounds created by note blocks.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -256,7 +256,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Firework Sounds",
+            "Mute Firework Sounds",
         description = "Remove sounds created by fireworks.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -267,7 +267,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Levelup Sounds",
+            "Mute Level Up Sounds",
         description = "Remove sounds created by someone leveling up.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -278,7 +278,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Arrow Sounds",
+            "Mute Arrow Sounds",
         description = "Remove sounds created by arrows.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -289,7 +289,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Bat Sounds",
+            "Mute Bat Sounds",
         description = "Remove sounds created by bats.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -300,7 +300,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Fire Sounds",
+            "Mute Fire Sounds",
         description = "Remove sounds created by fire.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -311,7 +311,7 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Enderman Sounds",
+            "Mute Enderman Sounds",
         description = "Remove sounds created by endermen.",
         category = CATEGORY_SOUND_SILENCER
     )
@@ -322,8 +322,8 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Door Sounds",
-        description = "Disable sounds caused by doors, trapdoors, and fence gates.",
+            "Mute Door Sounds",
+        description = "Remove sounds created by doors.",
         category = CATEGORY_SOUND_SILENCER
     )
     var lobbyDisableDoorSounds = false
@@ -333,8 +333,8 @@ object HyLobbyConfig : Config(
         //name =
         //? else
         title =
-            "Disable Portal Sounds",
-        description = "Disable sounds caused by nether portals.",
+            "Mute Portal Sounds",
+        description = "Remove sounds created by nether portals.",
         category = CATEGORY_SOUND_SILENCER
     )
     var lobbyDisablePortalSounds = false

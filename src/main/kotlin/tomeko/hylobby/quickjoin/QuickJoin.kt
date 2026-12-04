@@ -77,6 +77,7 @@ object QuickJoin {
     }
 
     private fun allowCommand(command: String): Boolean {
+        if (!HyLobbyConfig.enabled) return true
         val parts = command.trim().split(Regex("\\s+"))
         if (parts.size != 1) return true
         val name = parts[0].lowercase()
@@ -131,7 +132,7 @@ object QuickJoin {
     }
 
     private fun isAvailable(mc: Minecraft): Boolean {
-        if (!HyLobbyConfig.quickJoinEnabled) {
+        if (!HyLobbyConfig.enabled || !HyLobbyConfig.quickJoinEnabled) {
             QuickJoinCompat.addChat(mc, QuickJoinLogic.PREFIX + "QuickJoin is disabled in the config.")
             return false
         }
