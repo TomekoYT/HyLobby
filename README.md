@@ -56,6 +56,6 @@ Minecraft mod for Hypixel adding lobby related features like middle click gui it
 
 ## Special Thanks
 
-- [Wyvest](https://github.com/Wyvest) - Limbo Play Helper, Limbo Limiter FPS
+- [Wyvest](https://github.com/Wyvest) - Limbo Play Helper, Limbo Limiter FPS, Config descriptions improvements
 - [Saad Nadeem](https://github.com/saadndm) - Keybinds improvements
 - [Luna](https://github.com/lunaynx) - OneConfig mod toggle support
